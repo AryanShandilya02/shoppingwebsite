@@ -1,0 +1,208 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+    color: #000;
+    line-height: 1.6;
+}
+
+/* 1. Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 1000;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.utility-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+/* 2. Hero Section */
+.hero {
+    height: 85vh;
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=2000');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.hero-content .subtitle {
+    color: white;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background-color 0.35s ease, color 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform, box-shadow;
+}
+
+.cta-button:hover {
+    background: #7E3F24; /* henna */
+    color: #fff;
+    transform: translateY(-6px) scale(1.045);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+}
+
+/* 3. Category Grid */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 50px 5%;
+}
+
+.category-card {
+    text-align: center;
+    cursor: pointer;
+}
+
+.cat-img {
+    height: 500px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+.category-card:hover .cat-img {
+    transform: scale(1.02);
+}
+
+.category-card h3 {
+    margin-top: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* 4. Product Listing Grid */
+.product-section {
+    padding: 80px 5%;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2rem;
+}
+
+/* Gender sections reuse product-section styles but get a bit more spacing */
+.gender-section { padding: 60px 5%; }
+.gender-section .section-title { margin-bottom: 30px; }
+.section-subtitle { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin: 30px 0 15px; text-align: center; }
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.product-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.product-info {
+    margin-top: 15px;
+}
+
+.product-info h4 {
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+/* 5. Footer */
+footer {
+    background: #001f3f; /* navy */
+    color: #f5f7fb;
+    padding: 60px 5% 30px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 36px;
+}
+
+.footer-brand h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+/* Footer links/layout */
+.footer-links h4 { margin-bottom: 8px; font-size: 0.95rem; }
+.footer-links ul { list-style: none; padding: 0; margin: 0; }
+
+.footer-links li { margin-bottom: 8px; color: #dbeefe; }
+.footer-links a { color: #dbeefe; text-decoration: none; }
+.footer-links a:hover { color: #ffffff; text-decoration: underline; }
+
+.footer-bottom { text-align: center; padding-top: 18px; color: rgba(255,255,255,0.7); }
+
+@media (max-width: 768px) {
+    .footer-container { flex-direction: column; gap: 20px; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .categories { grid-template-columns: 1fr; }
+}
